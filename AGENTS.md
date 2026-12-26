@@ -16,7 +16,7 @@ La idea es que los alumnos trabajen en un proyecto que utilice React con Typescr
 El proyecto se desplegará usando dockers, bien en amazon AWS o en MS Azure. 
 Cada proyecto se desarrollará por los alumnos en grupos de 3-4, cada uno desarrollando una idea distinta, pero siguiendo unos requisitos con idea de cumplir con los RAs a evaluar.
 
-# EL PROYECTO EN SÍ
+# LA IDEA
 La idea es que los alumnos trabajen en un proyecto que utilice React con Typescript + Tailwind para la parte de Frontend, y Laravel (PHP) con BBDD en mysql para backend.
 
 # REGLAS A SEGUIR PARA AGENTES DE IA

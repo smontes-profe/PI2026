@@ -95,7 +95,6 @@ Muestra un **repositorio Git por equipo**, con aplicaciones y dependencias separ
 proyecto-del-equipo/
 ├── backend/   # Laravel
 ├── frontend/  # React, TypeScript y Tailwind
-├── docs/      # Documentación del equipo
 └── README.md
 ```
 
