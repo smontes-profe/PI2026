@@ -187,7 +187,7 @@ Esta actividad evalúa principalmente los siguientes criterios de los RAs:
 | PI RA3 | a, b, d, e, f, h | Secuencia de tareas, recursos, procedimiento, riesgos y documentación |
 | PI RA4 | c, d, e | Registro de incidencias, cambios y documentación de seguimiento |
 
-Los criterios completos están definidos en [docs/RAS.md](./RAS.md).
+Los criterios completos están definidos en [docs/RAS.md](../RAS.md).
 
 ## 7. Rúbrica
 

@@ -22,17 +22,18 @@ Cada actividad comienza desde el estado de la anterior. Esto permite practicar c
 | 2 | Vite en el proyecto | Desarrollo, build y relaciones con las herramientas | Actividad 1 |
 | 3 | Preparacion del entorno | Git, backend, frontend, MySQL y arranque local | Actividad 1 |
 | 4 | React: componentes, props y TypeScript | Composicion, tipado y reutilizacion | Actividad 2 |
-| 5 | React: estado, eventos y formularios | Estado, eventos, validacion y expresiones regulares | Actividades 2 y 3 |
-| 6 | Comunicacion asincrona con APIs | HTTP, JSON, fetch, estados de carga y errores | Actividades 4 y 5 |
-| 7 | Laravel como API REST | Rutas, controladores, validacion y respuestas JSON | Actividad 5 |
-| 8 | Laravel, Eloquent y MySQL | Migraciones, modelos, relaciones y operaciones CRUD | Actividad 6 |
-| 9 | Accesibilidad, usabilidad y diseño adaptable | WCAG, navegacion por teclado, pruebas y navegadores | Actividad 7 |
-| 10 | Seguridad y autenticacion basica | CORS, autorización, sesiones o tokens y proteccion de datos | Actividad 7 |
-| 11 | Informacion externa y aplicaciones hibridas | Consumo de APIs, terceros, Stripe u otra API segura | Actividad 8 |
-| 12 | Pruebas, documentacion y despliegue | CI/CD, Docker, GitHub Actions y despliegue en Azure o AWS | Actividad 9 |
-| 13 | Planificacion y seguimiento del proyecto | Recursos, riesgos, tiempos, incidencias y cambios | Actividad 10 |
+| 5 | Tailwind CSS: layout, responsive y estados | Container, box sizing, responsive, hover, focus, tema y dark mode | Actividad 3 |
+| 6 | React: estado, eventos y formularios | Estado, eventos, validacion y expresiones regulares | Actividad 4 |
+| 7 | Laravel, Eloquent y MySQL | Migraciones, modelos, relaciones y operaciones CRUD | Actividad 5 |
+| 8 | Laravel como API REST | Rutas, controladores, validacion y respuestas JSON | Actividad 6 |
+| 9 | Comunicacion asincrona con APIs | HTTP, JSON, fetch, estados de carga y errores | Actividades 7 y 8 |
+| 10 | Accesibilidad, usabilidad y diseño adaptable | WCAG, navegacion por teclado, pruebas y navegadores | Actividad 9 |
+| 11 | Seguridad y autenticacion basica | CORS, autorización, sesiones o tokens y proteccion de datos | Actividad 10 |
+| 12 | Informacion externa y aplicaciones hibridas | Consumo de APIs, terceros, Stripe u otra API segura | Actividad 11 |
+| 13 | Pruebas, documentacion y despliegue | CI/CD, Docker, GitHub Actions y despliegue en Azure o AWS | Actividad 12 |
+| 14 | Planificacion y seguimiento del proyecto | Recursos, riesgos, tiempos, incidencias y cambios | Actividad 13 |
 
-Las presentaciones 1, 2 y 3 ya tienen preparacion inicial en el repositorio. Las nuevas presentaciones deben dejarse como .md con los prompts para Gamma en la carpeta `docs/`.
+Las nuevas presentaciones se prepararán como archivos .md con los prompts para Gamma en la carpeta `docs/presentaciones/`.
 
 ## 3. Actividades individuales
 
@@ -65,7 +66,24 @@ Las actividades son individuales y se realizan con el mismo mini-proyecto increm
 
 **RAs relacionados:** DWC6, DWS5 y DIW6.
 
-### Actividad 3. Interaccion y carrito
+### Actividad 3. Diseño adaptativo del catálogo con Tailwind
+
+**Objetivo:** mejorar el catálogo estático aplicando los conceptos principales de Tailwind CSS.
+
+- Configurar el tema del proyecto con colores, tipografía y espacios propios.
+- Aplicar `container`, `box-sizing`, posición, display y distribución en los principales elementos.
+- Construir una cuadrícula adaptable para móvil, tablet y escritorio.
+- Utilizar variantes responsive y reorganizar el catálogo en distintos tamaños.
+- Aplicar estados `hover`, `focus`, `focus-visible`, `active` y `disabled`.
+- Implementar un modo oscuro mediante `dark`.
+- Mantener contraste, jerarquía visual y semántica accesible.
+- No incorporar todavía estado, formularios ni comunicación con Laravel.
+
+**Producto:** catálogo estético mejorado, tema personalizado, modo claro/oscuro y estados visuales comprobados.
+
+**RAs relacionados:** DWC6, DWS5 y DIW5/DIW6.
+
+### Actividad 4. Interaccion y carrito
 
 **Objetivo:** gestionar eventos y estado en el cliente.
 
@@ -78,46 +96,60 @@ Las actividades son individuales y se realizan con el mismo mini-proyecto increm
 
 **RAs relacionados:** DWC5, DWC6 y DIW6.
 
-### Actividad 4. Comunicacion con una API simulada
+### Actividad 5. Persistencia con Laravel y MySQL
 
-**Objetivo:** incorporar comunicacion asincrona antes de conectar Laravel.
+**Objetivo:** diseñar y crear la estructura de datos del catálogo con Laravel y MySQL antes de conectar el frontend.
 
-- Consultar una API publica o un servicio JSON local.
-- Manejar peticiones, carga, respuesta y error.
-- Representar los estados HTTP visibles en la interfaz.
-- Comparar formato JSON, texto y otros formatos de intercambio.
+- Diseñar las tablas y relaciones necesarias para productos y categorías.
+- Crear migraciones y modelos Eloquent con sus relaciones.
+- Introducir datos de prueba y realizar consultas, inserciones, actualizaciones y eliminaciones.
+- Comprobar restricciones e integridad y documentar las pruebas.
 
-**Producto:** catalogo que consume datos remotos y gestiona errores.
+**Producto:** base de datos del catálogo, migraciones y modelos Eloquent probados. Lo aprendido podrá trasladarse al diseño de la base de datos del proyecto de cada equipo.
 
-**RAs relacionados:** DWC7, DWS7 y DWS9.
+**RAs relacionados:** DWS6.
 
-### Actividad 5. Primera API REST en Laravel
+### Actividad 6. Primera API REST en Laravel
 
 **Objetivo:** implementar rutas y controladores para los productos.
 
 - Crear rutas `GET`, `POST`, `PUT` y `DELETE`.
 - Devolver respuestas JSON y códigos HTTP adecuados.
 - Validar datos recibidos.
-- Consumir la API desde React y documentar el contrato.
+- Utilizar los modelos y la base de datos de la Actividad 5.
+- Probar la API con una herramienta de peticiones y documentar su contrato.
 
-**Producto:** API REST de productos probada desde el navegador y desde una herramienta de peticiones.
+**Producto:** API REST de productos persistente, probada y documentada. La conexión con React se abordará en la Actividad 8.
 
-**RAs relacionados:** DWS5, DWS6, DWS7 y DWC7.
+**RAs relacionados:** DWS5, DWS6 y DWS7.
 
-### Actividad 6. Persistencia con MySQL
+### Actividad 7. Comunicación con una API simulada
 
-**Objetivo:** incorporar persistencia real y reglas de integridad.
+**Objetivo:** practicar la comunicación asíncrona en React antes de conectar la API propia.
 
-- Crear migraciones y modelos Eloquent.
-- Relacionar productos, categorias y pedidos o carrito.
-- Implementar consultas, creación, actualización y eliminación.
-- Probar la integridad y documentar el resultado.
+- Consultar una API pública o un servicio JSON local.
+- Manejar peticiones, carga, respuesta y error.
+- Actualizar la interfaz con los datos recibidos.
+- Analizar JSON y otro formato de intercambio y documentar las pruebas.
 
-**Producto:** CRUD persistente respaldado por MySQL.
+**Producto:** catálogo que consulta datos de prueba y muestra los estados de carga y error.
 
-**RAs relacionados:** DWS6, DWS5 y DWS9.
+**RAs relacionados:** DWC7 y DWS7; DWS9 si se utiliza información de terceros.
 
-### Actividad 7. Accesibilidad, usabilidad y calidad visual
+### Actividad 8. Conexión de React con la API Laravel
+
+**Objetivo:** integrar el frontend con la API y la base de datos desarrolladas en las actividades 5 y 6.
+
+- Sustituir los datos locales del catálogo por peticiones a la API propia.
+- Gestionar carga, errores y respuestas sin resultados.
+- Implementar y probar desde el cliente las operaciones de productos previstas en la API.
+- Configurar la comunicación entre orígenes cuando sea necesario y verificar la validación del servidor.
+
+**Producto:** aplicación integrada con React, API Laravel y MySQL, con pruebas documentadas del flujo completo.
+
+**RAs relacionados:** DWC7, DWS6 y DWS7.
+
+### Actividad 9. Accesibilidad, usabilidad y calidad visual
 
 **Objetivo:** revisar la interfaz desde la perspectiva de la persona usuaria.
 
@@ -130,7 +162,20 @@ Las actividades son individuales y se realizan con el mismo mini-proyecto increm
 
 **RAs relacionados:** DIW5, DIW6 y DWC6.
 
-### Actividad 8. Integracion con un servicio externo
+### Actividad 10. Seguridad y autenticación básica
+
+**Objetivo:** proteger las operaciones que lo requieran y comprender el control de acceso en el cliente y el servidor.
+
+- Identificar operaciones públicas y protegidas, y definir permisos para los roles necesarios.
+- Implementar autenticación y autorización con el mecanismo que se acuerde para Laravel y React.
+- Comprobar el acceso permitido y denegado, la validación del servidor y el manejo seguro de la configuración.
+- Documentar las decisiones y pruebas sin incluir credenciales.
+
+**Producto:** acceso protegido para las operaciones seleccionadas y evidencia de las comprobaciones.
+
+**RAs relacionados:** DWS5 y DWS6; los criterios concretos se determinarán al elaborar el enunciado.
+
+### Actividad 11. Integracion con un servicio externo
 
 **Objetivo:** incorporar información o funcionalidad reutilizada de terceros.
 
@@ -143,7 +188,7 @@ Las actividades son individuales y se realizan con el mismo mini-proyecto increm
 
 **RAs relacionados:** DWS9, DWS7 y DWC7.
 
-### Actividad 9. Pruebas y despliegue automatizado
+### Actividad 12. Pruebas y despliegue automatizado
 
 **Objetivo:** comprobar el proyecto completo y preparar su publicación.
 
@@ -156,7 +201,7 @@ Las actividades son individuales y se realizan con el mismo mini-proyecto increm
 
 **RAs relacionados:** DWS5 a DWS9, DWC5 a DWC7, DIW5 y PI3/PI4.
 
-### Actividad 10. Planificacion y cierre del proyecto
+### Actividad 13. Planificacion y cierre del proyecto
 
 **Objetivo:** practicar la gestion del trabajo y la documentacion.
 
@@ -186,18 +231,18 @@ Las evidencias deben concentrarse en resultados observables. No basta con entreg
 
 | Módulo y RA | Cobertura didáctica |
 |---|---|
-| DWC RA5 | Actividades 2 y 3: eventos, formularios, expresiones regulares y validación |
-| DWC RA6 | Actividades 2, 3 y 7: componentes, DOM conceptual, contenido, estructura y acciones |
-| DWC RA7 | Actividades 4, 5 y 8: comunicación HTTP, JSON, errores y frameworks |
-| DWS RA5 | Actividades 1, 5 y 9: separación cliente-servidor, configuración y mantenibilidad |
-| DWS RA6 | Actividades 5 y 6: API, MySQL, CRUD, integridad y seguridad |
-| DWS RA7 | Actividades 4, 5 y 8: servicios REST, estándares, consumo y documentación |
-| DWS RA8 | Actividades 5 y 6: generación dinámica desde Laravel y formularios validados |
-| DWS RA9 | Actividades 4, 6 y 8: aplicaciones hibridas, terceros y repositorios externos |
-| DIW RA5 | Actividades 2, 7 y 9: accesibilidad, verificación, navegadores y herramientas |
-| DIW RA6 | Actividades 2, 3 y 7: usabilidad, estándares, navegación y periféricos |
-| PI RA3 | Actividad 10 y planificación del proyecto en equipo |
-| PI RA4 | Actividades 9 y 10: indicadores, incidencias, cambios y evaluación |
+| DWC RA5 | Actividad 4: eventos, formularios, expresiones regulares y validación |
+| DWC RA6 | Actividades 2, 3, 4 y 9: componentes, DOM, contenido, estructura y acciones |
+| DWC RA7 | Actividades 7 y 8: comunicación asíncrona, formatos, errores y actualización de la interfaz |
+| DWS RA5 | Actividades 1, 6, 10 y 12: separación cliente-servidor, configuración, lógica y pruebas |
+| DWS RA6 | Actividades 5, 6, 8 y 10: MySQL, operaciones sobre datos, integridad y control de acceso |
+| DWS RA7 | Actividades 6, 8 y 11: desarrollo, consumo, verificación y documentación de servicios |
+| DWS RA8 | Cobertura pendiente de concretar: la API JSON y el cliente React separado no demuestran por sí solos la generación de páginas con código de servidor embebido |
+| DWS RA9 | Actividades 7 y 11: consumo de información y funcionalidades externas; otros criterios requieren evidencias adicionales |
+| DIW RA5 | Actividades 3 y 9: accesibilidad, contraste, verificación y navegadores |
+| DIW RA6 | Actividades 2, 3 y 9: usabilidad, estándares, navegación y periféricos |
+| PI RA3 | Actividad 13 y planificación del proyecto en equipo |
+| PI RA4 | Actividades 12 y 13: indicadores, incidencias, cambios y evaluación |
 
 La cobertura completa se verificara mediante las tareas y entregables concretos de cada actividad. Las actividades no deben presentarse como una garantia automática de aprobar todos los criterios.
 
@@ -207,25 +252,29 @@ La duración exacta debe acordarse con el calendario del curso. Una secuencia ra
 
 1. Preparación y presentación del entorno.
 2. React básico y diseño adaptable.
-3. Estado, eventos y formularios.
-4. Comunicación asincrona.
-5. API REST con Laravel.
-6. Persistencia con MySQL.
-7. Accesibilidad y usabilidad.
-8. Integración externa.
-9. Pruebas y automatización.
-10. Planificación y cierre.
+3. Tailwind CSS: layout, responsive, estados y tema.
+4. Estado, eventos y formularios.
+5. Persistencia con Laravel, Eloquent y MySQL.
+6. API REST con Laravel.
+7. Comunicación asíncrona con una API simulada.
+8. Conexión de React con la API Laravel.
+9. Accesibilidad y usabilidad.
+10. Seguridad y autenticación básica.
+11. Integración externa.
+12. Pruebas y automatización.
+13. Planificación y cierre.
 
 ## 7. Siguiente documentación a preparar
 
-- Prompts de Gamma para la presentación sobre React y TypeScript.
-- Prompts de Gamma para la presentación sobre eventos y formularios.
-- Prompts de Gamma para la presentación sobre comunicación asincrona.
-- Prompts de Gamma para Laravel como API REST.
+- Enunciado y criterios de entrega para la Actividad 4: interacción, carrito y formularios.
 - Prompts de Gamma para Laravel, Eloquent y MySQL.
+- Enunciado y criterios de entrega para la Actividad 5: persistencia con Laravel y MySQL.
+- Prompts de Gamma para Laravel como API REST y enunciado de la Actividad 6.
+- Prompts de Gamma para comunicación asíncrona y enunciados de las actividades 7 y 8.
 - Prompts de Gamma para accesibilidad y usabilidad.
 - Prompts de Gamma para seguridad y autenticacion.
 - Prompts de Gamma para servicios externos y aplicaciones hibridas.
 - Prompts de Gamma para pruebas, Docker y CI/CD.
-- Guías y criterios de entrega de las diez actividades.
+- Completar los enunciados y criterios de entrega de las actividades pendientes.
+- Concretar evidencias adicionales para los CCEE que aún no estén cubiertos.
 - Plantillas de evidencias, incidencias, cambios y revisión de usabilidad.
