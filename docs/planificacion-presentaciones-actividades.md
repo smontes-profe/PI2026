@@ -280,8 +280,7 @@ La duración exacta debe acordarse con el calendario del curso. Una secuencia ra
 
 ## 7. Siguiente documentación a preparar
 
-- Revisar los ejemplos y prompts de las presentaciones de [React y TypeScript](./presentaciones/04-presentacion-react-componentes-typescript.md), [Tailwind](./presentaciones/05-presentacion-tailwind-layout-responsive-estados.md), [estado y formularios](./presentaciones/06-presentacion-react-estado-eventos-formularios.md) y [Laravel y MySQL](./presentaciones/07-presentacion-laravel-eloquent-mysql.md).
-- Adaptar los enunciados, pruebas y rúbricas de las actividades [2](./actividades/02%20-%20actividad2-catalogo-estatico.md), [3](./actividades/03%20-%20actividad3-catalogo-tailwind.md), [4](./actividades/04%20-%20actividad4-interaccion-carrito-formularios.md) y [5](./actividades/05%20-%20actividad5-persistencia-laravel-mysql.md) a la nueva secuencia.
+<!-- Adaptación a tareas: presentaciones 4 a 7 y actividades 2 a 5 adaptadas. -->
 - Prompts de Gamma para Laravel como API REST y enunciado de la Actividad 6.
 - Prompts de Gamma para comunicación asíncrona y enunciados de las actividades 7 y 8.
 - Prompts de Gamma para accesibilidad y usabilidad.

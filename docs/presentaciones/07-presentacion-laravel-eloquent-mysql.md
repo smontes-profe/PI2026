@@ -2,25 +2,27 @@
 
 ## Instrucciones generales para Gamma
 
+<!-- Adaptación a tareas: modelo Task y tabla tasks como ejemplo común. -->
 Genera una presentación en español para alumnado de segundo de DAW, curso 2026/2027. Usa un tono claro y cercano y, cuando te dirijas al alumnado, utiliza la segunda persona del plural («vosotros»).
 
 Prepara **una diapositiva por cada bloque numerado**, con poco texto, diagramas sencillos y fragmentos de código legibles. Duración orientativa: 45–55 minutos más preguntas; si es necesario, dividid la explicación en dos sesiones.
 
-Da por conocidos los fundamentos de PHP, SQL, claves primarias y foráneas. Parte del entorno Laravel y MySQL preparado en la Actividad 1 y del catálogo individual de productos de las actividades 2 a 4.
+Da por conocidos los fundamentos de PHP, SQL y claves primarias. Parte del entorno Laravel y MySQL preparado en la Actividad 1 y del gestor de tareas individual de las actividades 2 a 4.
 
-Usa un ejemplo coherente en inglés para ajustarte a las convenciones de Eloquent: modelos `Category` y `Product`, tablas `categories` y `products`, y clave `category_id`. Explica el significado de los nombres al alumnado; sus propios proyectos pueden utilizar otros nombres si configuran correctamente las convenciones.
+Usa un ejemplo coherente en inglés para ajustarte a las convenciones de Eloquent y React: modelo `Task`, tabla `tasks`, y campos `id`, `text` y `completed`. Explica el significado de los nombres al alumnado; sus propios proyectos pueden utilizar otros nombres si configuran correctamente las convenciones.
 
 Esta presentación prepara la **Actividad 5**: diseño, migraciones, modelos y operaciones sobre datos de prueba. La API REST y la conexión con React se abordarán después. Los fragmentos son ejemplos didácticos, no una aplicación completa. No inventes plazos ni criterios de calificación.
 
-## 1. Del catálogo en memoria a la base de datos
+## 1. De las tareas en memoria a la base de datos
 
+<!-- Adaptación a tareas: transición desde React en memoria hasta MySQL. -->
 Presenta el título **«Laravel, Eloquent y MySQL»** y el subtítulo «Proyecto Intermodular · 2.º DAW · 2026/2027».
 
-Contrasta el catálogo actual, con datos locales en React, con el objetivo: definir y probar datos persistentes en MySQL mediante Laravel.
+Contrasta las tareas actuales, con datos locales en React, con el objetivo: definir y probar datos persistentes en MySQL mediante Laravel.
 
 Representa dos líneas de trabajo:
 
-- **Mini-proyecto individual:** productos y categorías.
+- **Mini-proyecto individual:** tareas con texto y estado de finalización.
 - **Proyecto de equipo:** diseñar las entidades y relaciones adecuadas a su propia idea.
 
 Aclara que hoy no conectaremos React con la base de datos ni construiremos todavía la API.
@@ -40,37 +42,34 @@ Aclara que Eloquent no elimina la necesidad de comprender SQL, las relaciones ni
 
 ## 3. Diseñar antes de programar
 
-Presenta una relación **uno a muchos**:
+<!-- Adaptación a tareas: esquema inicial de una sola tabla sin relaciones. -->
+Presenta una única tabla inicial:
 
 ```text
-categories                         products
-----------                         --------
-id (PK)          1 ──────── N     id (PK)
-name                               category_id (FK)
-                                   name
-                                   description
-                                   price
-                                   available
+tasks
+-----
+id (PK)
+text
+completed
+created_at
+updated_at
 ```
 
-Explica que una categoría puede tener varios productos y que cada producto de este ejemplo pertenece a una categoría. `category_id` referencia `categories.id`.
-
-Indicad que el diagrama es una propuesta para el mini-proyecto; cada equipo deberá justificar sus propias entidades, cardinalidades y reglas.
+Explica que cada fila representa una tarea y que las marcas de tiempo las gestiona Eloquent por convención. Esta primera versión no necesita relaciones. Cada equipo deberá justificar las entidades, relaciones y reglas de su propio proyecto; la asociación de tareas a usuarios llegará al trabajar autenticación.
 
 ## 4. Tipos y restricciones
 
+<!-- Adaptación a tareas: campos, valores por defecto y límites de NOT NULL. -->
 Muestra una tabla breve con decisiones del ejemplo:
 
 | Dato | Decisión |
 |---|---|
-| Identificadores | Claves primarias generadas |
-| Nombre | Texto obligatorio |
-| Descripción del producto | Texto opcional |
-| Precio | Decimal con dos posiciones decimales |
-| Disponibilidad | Booleano con valor inicial |
-| Categoría del producto | Clave foránea obligatoria |
+| Identificador | Clave primaria generada |
+| Texto | Cadena obligatoria, hasta 255 caracteres |
+| Completada | Booleano con valor inicial `false` |
+| Marcas de tiempo | Fecha de creación y actualización |
 
-Explica la diferencia entre `null`, un valor predeterminado y una restricción de integridad. Utiliza `DECIMAL`, no un tipo de coma flotante, como base del ejemplo de precios; aún habrá que definir las reglas monetarias de una aplicación real.
+Explica la diferencia entre `null`, un valor predeterminado y una restricción de integridad. El campo `text` no admite `null`, pero esa restricción por sí sola no impide cadenas vacías o solo espacios; la regla de contenido se validará también en el servidor cuando se construya la API.
 
 ## 5. Conexión con MySQL
 
@@ -104,55 +103,47 @@ Representa **migraciones → `php artisan migrate` → tablas**. Aclara que `mig
 
 ## 7. Generar modelos y migraciones
 
+<!-- Adaptación a tareas: generación del modelo Task y su migración. -->
 Desde `backend/`, muestra:
 
 ```powershell
-php artisan make:model Category -m
-php artisan make:model Product -m
+php artisan make:model Task -m
 ```
 
-Explica que `-m` genera también la migración correspondiente y que los modelos se crean en `app/Models/`. Hay que **editar las migraciones antes de ejecutarlas**.
+Explica que `-m` genera también la migración correspondiente y que los modelos se crean en `app/Models/`. Hay que **editar la migración antes de ejecutarla**. Comprobad que no existe ya una tabla o modelo con ese nombre.
 
-Indicad que se debe crear primero `categories` y después `products`, porque la segunda tendrá una clave foránea hacia la primera. Comprobad el orden de los archivos generados antes de migrar.
+## 8. Migración de tareas
 
-## 8. Migración de categorías
-
-Muestra solo el contenido ilustrativo de `up()` dentro de la migración de categorías:
+<!-- Adaptación a tareas: esquema de tasks con texto y estado. -->
+Muestra solo el contenido ilustrativo de `up()` dentro de la migración de tareas:
 
 ```php
-Schema::create('categories', function (Blueprint $table) {
+Schema::create('tasks', function (Blueprint $table) {
     $table->id();
-    $table->string('name')->unique();
+    $table->string('text');
+    $table->boolean('completed')->default(false);
     $table->timestamps();
 });
 ```
 
-Explica que `id()` crea el identificador, `unique()` impide nombres duplicados y `timestamps()` añade `created_at` y `updated_at`.
+Explica que `id()` crea el identificador, `string('text')` define una cadena obligatoria de hasta 255 caracteres por defecto, `default(false)` inicia las tareas sin completar y `timestamps()` añade `created_at` y `updated_at`.
 
 Indicad que el archivo generado incluye los imports y la estructura de migración; este fragmento no los sustituye. El método `down()` debe eliminar la tabla que crea esta migración.
 
-## 9. Migración de productos
+## 9. Revertir la migración
 
-Muestra el contenido ilustrativo de `up()` de la migración de productos:
+<!-- Adaptación a tareas: reversión del esquema de tasks y advertencia de pérdida de datos. -->
+Muestra el contenido ilustrativo de `down()` de la misma migración:
 
 ```php
-Schema::create('products', function (Blueprint $table) {
-    $table->id();
-    $table->foreignId('category_id')->constrained()->restrictOnDelete();
-    $table->string('name');
-    $table->text('description')->nullable();
-    $table->decimal('price', 8, 2);
-    $table->boolean('available')->default(true);
-    $table->timestamps();
-});
+Schema::dropIfExists('tasks');
 ```
 
-Explica que `constrained()` enlaza `category_id` con `categories.id` siguiendo la convención. En este ejemplo, `restrictOnDelete()` impide eliminar una categoría mientras tenga productos relacionados. No la confundas con el borrado en cascada.
-
-Indicad que el método `down()` elimina `products`, y que la reversión debe respetar las dependencias entre tablas.
+Explica que `down()` describe cómo revertir el cambio y que eliminar esta tabla también elimina sus datos. Mostradlo como parte del archivo generado, no como una instrucción para ejecutar ahora.
 
 ## 10. Aplicar y verificar el esquema
 
+<!-- Adaptación a tareas: comprobación del esquema y modo SQL estricto. -->
 Desde `backend/`, muestra:
 
 ```powershell
@@ -160,9 +151,11 @@ php artisan migrate
 php artisan migrate:status
 ```
 
-Explica que deben comprobarse el resultado del comando y las tablas, columnas y clave foránea en la herramienta MySQL que utilicen.
+Explica que deben comprobarse el resultado del comando y la tabla, columnas, valores iniciales y clave primaria en la herramienta MySQL que utilicen.
 
-Ante un error, revisad primero el mensaje, la conexión, los permisos y el orden de las migraciones. No recomendéis borrar o recrear toda la base como solución automática.
+Para las pruebas de integridad, verificad también que la conexión utilizada por Laravel emplea modo SQL estricto (`STRICT_TRANS_TABLES` o `STRICT_ALL_TABLES`); si no está activo, consultad al tutor. No cambiéis la configuración global del servidor compartido.
+
+Ante un error, revisad primero el mensaje, la conexión, los permisos y el estado de las migraciones. No recomendéis borrar o recrear toda la base como solución automática.
 
 ## 11. Cambios y precauciones
 
@@ -174,44 +167,39 @@ Advertid de que `migrate:fresh`, `migrate:refresh` y otros procedimientos destru
 
 ## 12. Modelos Eloquent y convenciones
 
-Explica que `Category` representa la tabla `categories` y `Product` la tabla `products`; cada instancia representa un registro.
+<!-- Adaptación a tareas: convención entre Task y tasks. -->
+Explica que `Task` representa la tabla `tasks`; cada instancia representa un registro.
 
 Muestra las convenciones utilizadas: clase en singular, tabla en plural, clave primaria `id` y columnas de marcas de tiempo. Indicad que pueden configurarse si el esquema utiliza otros nombres.
 
 No afirmes que definir un modelo crea la tabla: para eso se ejecutan las migraciones.
 
-## 13. Relación de categoría a productos
+## 13. Tipos en el modelo
 
-Muestra el método dentro de `Category`:
+<!-- Adaptación a tareas: conversión booleana de completed. -->
+Muestra el método dentro de `Task`:
 
 ```php
-use Illuminate\Database\Eloquent\Relations\HasMany;
-
-public function products(): HasMany
+protected function casts(): array
 {
-    return $this->hasMany(Product::class);
+    return [
+        'completed' => 'boolean',
+    ];
 }
 ```
 
-Explica que `hasMany` permite consultar los productos relacionados con una categoría. `Product` está en el mismo espacio de nombres `App\Models` en este ejemplo.
+Explica que el cast permite trabajar con `completed` como booleano en el modelo y al serializarlo. No modifica la estructura de la tabla ni sustituye la validación del servidor.
 
-## 14. Relación de producto a categoría
+## 14. Integridad y validación
 
-Muestra el método dentro de `Product`:
+<!-- Adaptación a tareas: restricciones de base de datos y validación del texto. -->
+Contrasta la clave primaria, el campo obligatorio y el valor predeterminado de MySQL con las reglas de la aplicación: una tarea debe contener alguna letra o número y no puede superar el tamaño del campo.
 
-```php
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-
-public function category(): BelongsTo
-{
-    return $this->belongsTo(Category::class);
-}
-```
-
-Explica que `belongsTo` representa la relación inversa y que Eloquent utiliza `category_id` por convención. La relación en el modelo complementa la clave foránea de la base de datos: no la crea por sí sola.
+Aclara que `NOT NULL` no rechaza necesariamente texto vacío ni comprueba si contiene letras o números. La validación en React mejora la experiencia, pero la API deberá verificar de nuevo los datos en el servidor.
 
 ## 15. Crear datos de prueba
 
+<!-- Adaptación a tareas: creación de un modelo Task mediante Tinker. -->
 Explica que podéis experimentar con **Tinker** en una base local de desarrollo, si está disponible en vuestro proyecto:
 
 ```powershell
@@ -221,44 +209,39 @@ php artisan tinker
 Dentro de Tinker, muestra este ejemplo secuencial. Es asignación explícita de atributos, no asignación masiva:
 
 ```php
-$categoria = new \App\Models\Category();
-$categoria->name = 'Periféricos';
-$categoria->save();
-
-$producto = new \App\Models\Product();
-$producto->category_id = $categoria->id;
-$producto->name = 'Teclado';
-$producto->description = 'Teclado de ejemplo';
-$producto->price = '49.95';
-$producto->available = true;
-$producto->save();
+$tarea = new \App\Models\Task();
+$tarea->text = 'Preparar el entorno';
+$tarea->completed = false;
+$tarea->save();
 ```
 
-Explica que `save()` persiste cada modelo y que se utiliza el identificador realmente generado, no un `id` supuesto. El nombre de categoría es único: no repitáis el ejemplo sin revisar los datos existentes. Si el comando `tinker` no aparece en vuestro proyecto, consultad al tutor antes de instalar nada.
+Explica que `save()` persiste el modelo y que `$tarea->id` contiene el identificador realmente generado, no un `id` supuesto. Revisad los datos existentes antes de repetir el ejemplo. Si el comando `tinker` no aparece en vuestro proyecto, consultad al tutor antes de instalar nada.
 
-## 16. Consultar y relacionar datos
+## 16. Consultar datos
 
+<!-- Adaptación a tareas: consulta de todas las tareas y de las pendientes. -->
 Dentro de la misma sesión de ejemplo, muestra:
 
 ```php
-\App\Models\Product::where('available', true)->get();
-$producto->category;
-$categoria->products;
+\App\Models\Task::all();
+\App\Models\Task::where('completed', false)->get();
+$tarea->id;
 ```
 
-Explica que `get()` devuelve una colección de resultados y que las propiedades de relación permiten acceder a la categoría de un producto o a sus productos.
+Explica que `all()` y `get()` devuelven colecciones y que la segunda consulta filtra las tareas pendientes.
 
 Aclarad que estas variables existen porque se crearon en la diapositiva anterior; en otra sesión hay que recuperar los registros. No presentéis la consulta como una petición HTTP ni como datos visibles todavía en React.
 
 ## 17. Actualizar y eliminar
 
-Continuando con el producto de prueba de la sesión:
+<!-- Adaptación a tareas: actualización y eliminación de una tarea de prueba. -->
+Continuando con la tarea de prueba de la sesión:
 
 ```php
-$producto->price = '44.95';
-$producto->save();
+$tarea->completed = true;
+$tarea->save();
 
-$producto->delete();
+$tarea->delete();
 ```
 
 Explica que la actualización y la eliminación afectan a la base de datos. Verificad el resultado antes y después mediante una consulta o la herramienta MySQL.
@@ -267,14 +250,15 @@ Advertid de que `delete()` elimina el registro de este ejemplo; no es una papele
 
 ## 18. Integridad, seguridad y pruebas
 
-Presenta una comprobación por caso. Si se ha seguido la diapositiva anterior, cread otro producto de prueba antes de comprobar las restricciones:
+<!-- Adaptación a tareas: pruebas CRUD, NOT NULL y valor inicial. -->
+Presenta una comprobación por caso. Si se ha seguido la diapositiva anterior, cread otra tarea de prueba:
 
-- Crear una categoría y un producto relacionado.
-- Recuperar el producto y comprobar su categoría.
-- Modificar su precio y verificar el cambio en MySQL.
-- Intentar usar un `category_id` inexistente: la base debe rechazarlo.
-- Intentar eliminar una categoría con productos: la restricción del ejemplo debe impedirlo.
-- Eliminar el producto de prueba y comprobar que ya no aparece.
+- Crear una tarea y recuperar su identificador.
+- Consultar tareas pendientes y comprobar la nueva tarea.
+- Marcarla como completada y verificar el cambio en MySQL.
+- Intentar insertar una tarea con `text` igual a `null`: MySQL debe rechazarla.
+- Insertar otra tarea sin indicar `completed`, recuperarla de la base y comprobar que el valor inicial es falso.
+- Eliminar una tarea de prueba y comprobar que ya no aparece.
 
 Indicad que deben registrarse los resultados esperados y observados, incluidos los errores esperados de integridad. No probéis eliminaciones con datos reales. Las restricciones ayudan a proteger los datos, pero **no sustituyen la validación ni la autorización** de futuras peticiones.
 
@@ -288,24 +272,26 @@ No exijas un seeder concreto ni afirmes que se ejecuta automáticamente al migra
 
 ## 20. Actividad 5 y aplicación al proyecto del equipo
 
+<!-- Adaptación a tareas: alcance de persistencia y aplicación al proyecto propio. -->
 Presenta la siguiente tarea individual:
 
-- Diseñar productos, categorías y sus relaciones.
-- Crear migraciones y modelos Eloquent.
+- Diseñar la tabla de tareas y sus restricciones.
+- Crear la migración y el modelo Eloquent de tarea.
 - Introducir datos de prueba y comprobar operaciones CRUD e integridad.
 - Documentar el diseño, las pruebas y los resultados.
 
-Después, cada equipo podrá trasladar el aprendizaje al diseño de su propia base de datos: elegir entidades, relaciones y restricciones según su idea, sin copiar obligatoriamente el catálogo.
+Después, cada equipo podrá trasladar el aprendizaje al diseño de su propia base de datos: elegir entidades, relaciones y restricciones según su idea, sin copiar obligatoriamente el gestor de tareas.
 
 Aclara que el enunciado y los criterios concretos se facilitarán en la actividad. La API se desarrollará en la Actividad 6 y la conexión con React llegará más adelante.
 
 ## 21. Comprobación de comprensión
 
+<!-- Adaptación a tareas: preguntas sobre el esquema y sus restricciones. -->
 Cierra con estas preguntas:
 
 1. ¿Qué diferencia hay entre una migración y un modelo?
-2. ¿Por qué debe existir `categories` antes de crear la clave foránea de `products`?
-3. ¿Qué ocurre si intentamos borrar una categoría que aún tiene productos en este ejemplo?
+2. ¿Qué significan la clave primaria y el valor predeterminado de `completed`?
+3. ¿Por qué impedir `null` no basta para validar el texto de una tarea?
 4. ¿Qué hace `save()` y qué diferencia hay entre estructura y datos de prueba?
 5. ¿Por qué no debe subirse `.env` al repositorio?
 
@@ -315,8 +301,9 @@ Proponed: **«Diseñad en papel las entidades de vuestro proyecto de equipo y ju
 
 ## Notas para el tutor — no incluir en la presentación
 
+<!-- Adaptación a tareas: precisión sobre los fragmentos de migración. -->
 - La secuencia de ejemplos presupone Laravel configurado y una base MySQL **local de desarrollo**. Los comandos de Tinker manipulan datos y deben ejecutarse solo si el proyecto dispone del comando.
-- Las diapositivas de migración muestran el contenido de `up()`, no archivos completos. Comprobad que el alumnado revisa `down()`, imports y orden antes de ejecutar.
+- Las diapositivas de migración muestran fragmentos de `up()` y `down()`, no archivos completos. Comprobad que el alumnado revisa ambos métodos y los imports antes de ejecutar.
 - El ejemplo usa nombres ingleses para aprovechar las convenciones. Si se usan nombres españoles u otras claves, será necesario especificar las tablas y claves correspondientes.
 - La presentación contribuye especialmente a **DWS RA6** mediante configuración, consultas y modificación de datos. La publicación en una aplicación web y la evaluación completa de los CCEE requieren evidencias posteriores; no las atribuyáis a estas diapositivas.
 

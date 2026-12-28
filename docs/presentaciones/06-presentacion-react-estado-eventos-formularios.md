@@ -2,33 +2,36 @@
 
 ## Instrucciones generales para Gamma
 
+<!-- Adaptación a tareas: hilo conductor y tipo Task compartido. -->
 Genera una presentación en español para alumnado de segundo de DAW, curso 2026/2027. Dirígete al alumnado en segunda persona del plural («vosotros») y utiliza un tono claro y cercano.
 
 Prepara **una diapositiva por cada bloque numerado**, con poco texto, esquemas sencillos y fragmentos de código legibles. Duración orientativa: 30–40 minutos más preguntas.
 
-Da por conocidos HTML, JavaScript, TypeScript, componentes, props y Tailwind CSS. Usa como hilo conductor el catálogo individual de las actividades 2 y 3. En esta presentación añadimos un carrito y un formulario **en el cliente**, con datos locales.
+Da por conocidos HTML, JavaScript, TypeScript, componentes, props y Tailwind CSS. Usa como hilo conductor la lista de tareas individual de las actividades 2 y 3. En esta presentación añadimos interacción y un formulario **en el cliente**, con datos locales.
 
-Trata los fragmentos como ejemplos independientes, no como una aplicación lista para copiar. No introduzcas librerías adicionales, `useEffect`, persistencia, peticiones HTTP ni autenticación. No afirmes que se realiza un pedido o pago real.
+Trata los fragmentos como ejemplos didácticos, no como una aplicación lista para copiar. Usa `Task` con `id: number`, `text: string` y `completed: boolean`, como en la presentación anterior. No introduzcas librerías adicionales, `useEffect`, persistencia, peticiones HTTP ni autenticación.
 
-## 1. Del catálogo estático a la interacción
+## 1. De la lista estática a la interacción
 
+<!-- Adaptación a tareas: alta, finalización, eliminación y estadísticas. -->
 Presenta el título **«React: estado, eventos y formularios»** y el subtítulo «Proyecto Intermodular · 2.º DAW · 2026/2027».
 
-Representa el recorrido: **pulsar «Añadir» → actualizar el carrito → mostrar cantidad y total**. Después, una persona completa un formulario y recibe mensajes de validación.
+Representa el recorrido: **escribir una tarea → validar y añadir → actualizar la lista y las estadísticas**. Mostrad también cómo marcarla como completada y eliminarla.
 
 Aclara que todo ocurre en el navegador; conectar el cliente con Laravel se estudiará más adelante.
 
 ## 2. Props, estado y renderizado
 
+<!-- Adaptación a tareas: ejemplos de props, estado y valores derivados. -->
 Recuerda que las **props** llegan desde un componente padre. El **estado** es información que React conserva entre renderizados y que un componente puede actualizar.
 
 Utiliza ejemplos:
 
-- Props: nombre y precio que recibe una tarjeta.
-- Estado: productos y cantidades del carrito.
-- Valor derivado: total calculado a partir del carrito.
+- Props: texto y estado que recibe una tarea.
+- Estado: lista actual de tareas y texto del formulario.
+- Valores derivados: total, completadas y porcentaje calculados a partir de la lista.
 
-Explica que, al actualizar el estado, React vuelve a renderizar los componentes afectados y actualiza el DOM según corresponda. No es necesario manipular manualmente el DOM para mostrar la cantidad.
+Explica que, al actualizar el estado, React vuelve a renderizar los componentes afectados y actualiza el DOM según corresponda. No es necesario manipular manualmente el DOM para mostrar los cambios.
 
 ## 3. `useState`: recordar un valor
 
@@ -76,88 +79,97 @@ Explica que la función recibe el estado anterior pendiente y resulta adecuada c
 
 Contrasta esta forma con `setCantidad(cantidad + 1)` del ejemplo anterior, que utiliza el valor de la instantánea actual. No modifiques directamente la variable de estado.
 
-## 6. El carrito: ¿dónde vive el estado?
+## 6. Las tareas: ¿dónde vive el estado?
 
+<!-- Adaptación a tareas: distribución del estado y las acciones. -->
 Representa:
 
 ```text
-App (estado del carrito)
-├── ListaProductos → TarjetaProducto → acción «Añadir»
-└── Carrito → cantidades y total
+App (tareas y texto del formulario)
+├── FormularioTarea → acción «Añadir»
+├── ListaTareas → Tarea → acciones completar y eliminar
+└── Estadisticas → total, completadas y porcentaje
 ```
 
 Explica que el estado compartido puede situarse en el componente común más cercano. El padre pasa datos y funciones por props; el hijo comunica la acción invocando la función recibida.
 
-Aclara que en este ejemplo el carrito se mantiene solo en memoria: al recargar la página vuelve a su estado inicial.
+Aclara que en este ejemplo las tareas se mantienen solo en memoria: al recargar la página vuelven a su estado inicial.
 
-## 7. Tipar las líneas del carrito
+## 7. Tipar la lista de tareas
 
+<!-- Adaptación a tareas: modelo Task y estado tipado. -->
 Muestra un modelo reducido, como ejemplo independiente:
 
 ```tsx
-type Producto = {
+type Task = {
   id: number
-  nombre: string
-  precio: number
+  text: string
+  completed: boolean
 }
 
-type LineaCarrito = {
-  producto: Producto
-  cantidad: number
-}
-
-const [carrito, setCarrito] = useState<LineaCarrito[]>([])
+const [tareas, setTareas] = useState<Task[]>([])
 ```
 
-Explica que cada línea reúne un producto y su cantidad. El catálogo existente puede tener más campos, como `disponible` e imagen. El array vacío necesita un tipo para que TypeScript conozca los elementos previstos.
+Explica que cada tarea reúne identificador, texto y estado de finalización. El array vacío necesita un tipo para que TypeScript conozca los elementos previstos. Se pueden usar como estado inicial las tareas locales de la actividad anterior.
 
 ## 8. Añadir sin mutar el estado
 
-Presenta un fragmento ilustrativo: `producto` es el producto seleccionado y `LineaCarrito` es el tipo de la diapositiva anterior.
+<!-- Adaptación a tareas: creación inmutable e identificador local. -->
+Presenta un fragmento ilustrativo: `textoLimpio` es el texto del formulario, previamente validado y recortado, y `Task` es el tipo de la diapositiva anterior.
 
 ```tsx
-setCarrito((actual) => {
-  const existe = actual.some((linea) => linea.producto.id === producto.id)
-
-  return existe
-    ? actual.map((linea) =>
-        linea.producto.id === producto.id
-          ? { ...linea, cantidad: linea.cantidad + 1 }
-          : linea
-      )
-    : [...actual, { producto, cantidad: 1 }]
+setTareas((actual) => {
+  const id = Math.max(0, ...actual.map((tarea) => tarea.id)) + 1
+  return [...actual, { id, text: textoLimpio, completed: false }]
 })
 ```
 
-Explica el recorrido para un producto nuevo y para uno ya añadido. `map` y el operador de expansión crean nuevos valores; evitad modificar el array o sus objetos directamente con `push` o asignaciones.
+Explica que el identificador es único entre las tareas presentes en este ejemplo local y que se calcula dentro de la actualización. El operador de expansión crea un nuevo array; evitad modificar el anterior con `push`. En una aplicación persistente será el servidor quien gestione los identificadores.
 
-## 9. Cantidades, eliminación y total
+## 9. Completar, eliminar y calcular estadísticas
 
-Usa un esquema del carrito con botones para aumentar, reducir y eliminar. Plantea una regla coherente de ejemplo: **si al reducir la cantidad llegamos a cero, eliminamos la línea**.
-
-Muestra el total derivado:
+<!-- Adaptación a tareas: actualización inmutable, eliminación y progreso derivado. -->
+Muestra cómo marcar o desmarcar una tarea. `id` representa el identificador recibido de la acción:
 
 ```tsx
-const total = carrito.reduce(
-  (suma, linea) => suma + linea.producto.precio * linea.cantidad,
-  0
+setTareas((actual) =>
+  actual.map((tarea) =>
+    tarea.id === id ? { ...tarea, completed: !tarea.completed } : tarea
+  )
 )
 ```
 
-Explica por qué no hace falta guardar también el total en otro estado. Indicad que este cálculo es una simplificación didáctica: las cantidades monetarias y las reglas definitivas deberán tratarse adecuadamente en el servidor.
+Muestra por separado la acción de eliminar:
+
+```tsx
+setTareas((actual) => actual.filter((tarea) => tarea.id !== id))
+```
+
+Aclara que son dos acciones distintas: `map` crea un array y copia el objeto modificado; `filter` crea otro sin la tarea eliminada.
+
+Muestra los valores derivados:
+
+```tsx
+const total = tareas.length
+const completadas = tareas.filter((tarea) => tarea.completed).length
+const porcentaje = total === 0 ? 0 : Math.round((completadas / total) * 100)
+```
+
+Explica por qué no hace falta guardar las estadísticas en otro estado y cómo se evita dividir entre cero.
 
 ## 10. Formularios controlados
 
+<!-- Adaptación a tareas: campo controlado para el texto de la tarea. -->
 Muestra un campo de texto:
 
 ```tsx
-const [nombre, setNombre] = useState('')
+const [texto, setTexto] = useState('')
 
-<label htmlFor="nombre">Nombre</label>
+<label htmlFor="texto">Nueva tarea</label>
 <input
-  id="nombre"
-  value={nombre}
-  onChange={(evento) => setNombre(evento.target.value)}
+  id="texto"
+  value={texto}
+  onChange={(evento) => setTexto(evento.target.value)}
 />
 ```
 
@@ -184,38 +196,41 @@ Explica que la validación nativa del navegador puede impedir que se dispare `on
 
 ## 12. Validar con eventos y expresiones regulares
 
-Usa un **código postal de ejemplo de cinco dígitos**, sin afirmar que el patrón comprueba que exista:
+<!-- Adaptación a tareas: validación Unicode de letras o números. -->
+Usa una expresión que exija **al menos una letra o un número Unicode** después de recortar espacios:
 
 ```tsx
-const codigo = codigoPostal.trim()
-const codigoValido = /^[0-9]{5}$/.test(codigo)
+const textoLimpio = texto.trim()
+const textoValido = /[\p{L}\p{N}]/u.test(textoLimpio)
 
-if (!codigoValido) {
-  setErrorCodigo('Introducid cinco dígitos.')
+if (!textoValido) {
+  setErrorTexto('Introducid una tarea con alguna letra o número.')
   return
 }
 
-setErrorCodigo('')
+setErrorTexto('')
 ```
 
-Explica `^` y `$` como límites, `[0-9]` como dígito y `{5}` como repetición exacta. La expresión comprueba solo el formato, no la existencia ni la validez postal del código.
+Explica `\p{L}` para letras, `\p{N}` para números, los corchetes como alternativas y `u` para propiedades Unicode. Se busca alguna coincidencia en todo el texto: admite acentos y también signos junto a letras o números, pero rechaza cadenas vacías, espacios o solo signos. No comprueba que la tarea tenga sentido.
 
 Indicad que la comprobación puede ejecutarse al enviar y, si se desea, al perder el foco. Conservad el valor introducido si hay errores; no borréis el formulario automáticamente.
 
 ## 13. Mensajes accesibles
 
+<!-- Adaptación a tareas: asociación del error al campo de tarea. -->
 Muestra un campo con su mensaje de error:
 
 ```tsx
-<label htmlFor="codigo">Código postal</label>
+<label htmlFor="texto">Nueva tarea</label>
 <input
-  id="codigo"
-  value={codigoPostal}
-  onChange={(evento) => setCodigoPostal(evento.target.value)}
-  aria-invalid={Boolean(errorCodigo)}
-  aria-describedby={errorCodigo ? 'error-codigo' : undefined}
+  id="texto"
+  value={texto}
+  onChange={(evento) => setTexto(evento.target.value)}
+  required
+  aria-invalid={Boolean(errorTexto)}
+  aria-describedby={errorTexto ? 'error-texto' : undefined}
 />
-{errorCodigo && <p id="error-codigo">{errorCodigo}</p>}
+{errorTexto && <p id="error-texto">{errorTexto}</p>}
 ```
 
 Explica que el mensaje se asocia al campo y que el error no debe comunicarse solo por color. Recordad comprobar la navegación con teclado y el foco visible, también en modo oscuro.
@@ -224,25 +239,27 @@ La validación del cliente mejora la experiencia, pero **no sustituye la validac
 
 ## 14. Pruebas y depuración
 
+<!-- Adaptación a tareas: pruebas de acciones, lista vacía y validación. -->
 Propón una tabla de comprobaciones con resultado esperado:
 
 | Acción | Resultado esperado |
 |---|---|
-| Añadir el mismo producto dos veces | Una línea con cantidad 2 |
-| Reducir una línea de cantidad 1 | La línea desaparece |
-| Carrito vacío | Mensaje claro y total cero |
-| Enviar `12a45` como código postal | Error visible; se conserva el valor |
-| Enviar `12345` | Se acepta el formato, sin realizar un pedido real |
+| Añadir `Estudiar React` | Nueva tarea pendiente y estadísticas actualizadas |
+| Completar y volver a marcar una tarea | Cambia su estado y se recalcula el progreso |
+| Eliminar la última tarea | Lista vacía, total y porcentaje cero |
+| Enviar espacios o `!!!` | Error visible; se conserva el valor |
+| Enviar `Revisar documentación` | Se añade una tarea con el texto recortado |
 | Navegar con Tab | Orden lógico y foco visible |
 
-Añade que deben probarse cantidades, total y visualización en móvil y escritorio. Consultad la consola del navegador y ejecutad `npm run build` desde `frontend/`; registrad los resultados y las incidencias.
+Añade que deben probarse identificadores únicos entre tareas presentes y visualización en móvil y escritorio. Consultad la consola del navegador y ejecutad `npm run build` desde `frontend/`; registrad los resultados y las incidencias.
 
-## 15. Actividad 4: interacción y carrito
+## 15. Actividad 4: interacción y tareas
 
-Presenta como siguiente paso **continuar el catálogo de la Actividad 3**:
+<!-- Adaptación a tareas: alcance de la actividad interactiva en memoria. -->
+Presenta como siguiente paso **continuar la lista de tareas de la Actividad 3**:
 
-- Añadir y eliminar productos y modificar cantidades.
-- Mostrar el total calculado y el estado de carrito vacío.
+- Añadir y eliminar tareas y marcar o desmarcar su finalización.
+- Mostrar total, completadas, porcentaje y estado de lista vacía.
 - Crear un formulario controlado con validación y una expresión regular.
 - Mostrar errores comprensibles sin perder los datos introducidos.
 - Probar, documentar y conservar el diseño responsive y accesible.
@@ -251,23 +268,25 @@ Indicad que el enunciado y los criterios concretos de entrega se facilitarán en
 
 ## 16. Comprobación de comprensión
 
+<!-- Adaptación a tareas: preguntas sobre inmutabilidad y validación. -->
 Cierra con estas preguntas:
 
 1. ¿En qué se diferencian props y estado?
-2. ¿Por qué copiamos el array al actualizar el carrito?
+2. ¿Por qué copiamos el array y el objeto al actualizar una tarea?
 3. ¿Cuándo usaríais una función con el estado anterior?
-4. ¿Qué comprueba `/^[0-9]{5}$/` y qué no comprueba?
+4. ¿Qué comprueba `/[\p{L}\p{N}]/u` y qué no comprueba?
 5. ¿Por qué validar en el navegador no basta para una aplicación real?
 
-Proponed: **«Comprobad el carrito y el formulario con datos válidos e inválidos y explicad cómo cambia la interfaz»**.
+Proponed: **«Comprobad las acciones y el formulario con datos válidos e inválidos y explicad cómo cambian la lista y las estadísticas»**.
 
 ---
 
 ## Notas para el tutor — no incluir en la presentación
 
+<!-- Adaptación a tareas: precisión sobre datos en memoria. -->
 - Los fragmentos son independientes y muestran conceptos, no una solución completa de la Actividad 4.
 - La presentación contribuye especialmente a **DWC RA5** y a la asociación de acciones a eventos de **DWC RA6**. Las evidencias y la valoración de CCEE se concretarán en el enunciado de la actividad; asistir a la presentación no demuestra su adquisición.
-- El carrito vive en memoria; no se guardan datos ni se efectúan pedidos o pagos. La comunicación asíncrona y la validación del servidor se abordarán después.
+- Las tareas viven en memoria y se pierden los cambios al recargar. La comunicación asíncrona y la validación del servidor se abordarán después.
 
 ### Material de apoyo
 
