@@ -6,12 +6,14 @@ Prepararéis un mini-proyecto individual que seguirá evolucionando en las sigui
 
 ```text
 mi-proyecto/
-├── backend/   # API REST con Laravel
+├── backend/   # Laravel; más adelante, API REST
 ├── frontend/  # React + TypeScript + Tailwind CSS
 └── docs/      # Evidencias y documentación del trabajo
 ```
 
-Como contexto orientativo se utilizará un catálogo de productos con carrito. Podéis usar esta idea o adaptar el nombre y los datos del proyecto, siempre que mantengáis la estructura técnica solicitada.
+El mini-proyecto será un **gestor de tareas**: en actividades posteriores crearéis una lista de tareas, podréis añadirlas, completarlas y eliminarlas, y mostraréis estadísticas de progreso. Podéis consultar [sample.tsx](../old/sample.tsx) como referencia visual y funcional, sin necesidad de copiarlo.
+
+En esta primera actividad solo prepararéis el entorno y mostraréis un «Hello World» con Tailwind. No necesitáis implementar todavía la lista, las acciones ni la API.
 
 Esta actividad es individual. Aunque el proyecto final se desarrollará en equipo, cada persona debe preparar su propio entorno y validar que puede trabajar de forma independiente.
 

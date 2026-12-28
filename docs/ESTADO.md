@@ -6,6 +6,8 @@ Primera tarea completada: [guía de instalación y preparación del entorno](./p
 Preparados los [prompts para la presentación de introducción](./presentaciones/01-presentacion-introduccion-stack.md); queda pendiente generarla en Gamma.
 Preparados los [prompts para la presentación sobre Vite](./presentaciones/03-presentacion-vite.md); queda pendiente generarla en Gamma.
 
+La [planificación](./planificacion-presentaciones-actividades.md) utiliza ahora un gestor de tareas como mini-proyecto. Los materiales ya preparados sobre el catálogo siguen disponibles, pero **están pendientes de adaptación** y no deben considerarse alineados con la nueva planificación.
+
 # PRÓXIMOS PASOS
 [x] Preparar documentación de instalación y preparación de Laravel, React y Tailwind
 [x] Preparar los prompts para una presentación de introducción a Laravel, React y Tailwind y a cómo vamos a abordarlos en el proyecto.
@@ -20,4 +22,7 @@ Preparados los [prompts para la presentación sobre Vite](./presentaciones/03-pr
 [x] Preparar la Actividad 4 de interacción, carrito y formularios. Consulta el [enunciado y la rúbrica](./actividades/04%20-%20actividad4-interaccion-carrito-formularios.md).
 [x] Preparar los prompts de Gamma para la presentación sobre Laravel, Eloquent y MySQL. Consulta [los prompts de la presentación](./presentaciones/07-presentacion-laravel-eloquent-mysql.md); queda pendiente generarla en Gamma.
 [x] Preparar la Actividad 5 de persistencia con Laravel y MySQL. Consulta el [enunciado y la rúbrica](./actividades/05%20-%20actividad5-persistencia-laravel-mysql.md).
+[x] Adaptar el contexto de la Actividad 1 al gestor de tareas.
+[ ] Adaptar los prompts de React y TypeScript, Tailwind, estado y formularios, y Laravel y MySQL al gestor de tareas.
+[ ] Adaptar los enunciados, pruebas y rúbricas de las actividades 2 a 5 al gestor de tareas.
 [ ] Preparar los prompts de Gamma para la presentación sobre Laravel como API REST.
