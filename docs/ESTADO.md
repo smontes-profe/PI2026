@@ -17,4 +17,7 @@ Preparados los [prompts para la presentación sobre Vite](./presentaciones/03-pr
 [x] Preparar los prompts de Gamma para la presentación sobre Tailwind CSS: layout, responsive, estados, tema y dark mode. Consulta [los prompts de la presentación](./presentaciones/05-presentacion-tailwind-layout-responsive-estados.md).
 [x] Preparar la Actividad 3 para mejorar el catálogo anterior aplicando Tailwind CSS. Consulta el [enunciado y la rúbrica de la Actividad 3](./actividades/03%20-%20actividad3-catalogo-tailwind.md).
 [x] Preparar los prompts de Gamma para la presentación sobre React: estado, eventos y formularios. Consulta [los prompts de la presentación](./presentaciones/06-presentacion-react-estado-eventos-formularios.md); queda pendiente generarla en Gamma.
-[ ] Preparar la Actividad 4 de interacción, carrito y formularios.
+[x] Preparar la Actividad 4 de interacción, carrito y formularios. Consulta el [enunciado y la rúbrica](./actividades/04%20-%20actividad4-interaccion-carrito-formularios.md).
+[x] Preparar los prompts de Gamma para la presentación sobre Laravel, Eloquent y MySQL. Consulta [los prompts de la presentación](./presentaciones/07-presentacion-laravel-eloquent-mysql.md); queda pendiente generarla en Gamma.
+[x] Preparar la Actividad 5 de persistencia con Laravel y MySQL. Consulta el [enunciado y la rúbrica](./actividades/05%20-%20actividad5-persistencia-laravel-mysql.md).
+[ ] Preparar los prompts de Gamma para la presentación sobre Laravel como API REST.

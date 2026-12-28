@@ -266,9 +266,6 @@ La duración exacta debe acordarse con el calendario del curso. Una secuencia ra
 
 ## 7. Siguiente documentación a preparar
 
-- Enunciado y criterios de entrega para la Actividad 4: interacción, carrito y formularios.
-- Prompts de Gamma para Laravel, Eloquent y MySQL.
-- Enunciado y criterios de entrega para la Actividad 5: persistencia con Laravel y MySQL.
 - Prompts de Gamma para Laravel como API REST y enunciado de la Actividad 6.
 - Prompts de Gamma para comunicación asíncrona y enunciados de las actividades 7 y 8.
 - Prompts de Gamma para accesibilidad y usabilidad.
