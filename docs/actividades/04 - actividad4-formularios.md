@@ -5,7 +5,7 @@
 
 Continuaréis la lista individual de la Actividad 3 para añadir tareas, marcarlas como completadas o pendientes y eliminarlas. Usaréis React, TypeScript y Tailwind, conservando el diseño adaptable y el modo oscuro.
 
-Todo funcionará **en el navegador y en memoria**: al recargar se perderán los cambios y se restaurarán los datos iniciales. No conectaréis todavía Laravel ni MySQL, ni usaréis persistencia, `useEffect` o peticiones HTTP.
+La gestión de tareas funcionará **en el navegador y en memoria**: al recargar se perderán los cambios y se restaurarán los datos iniciales. No conectaréis todavía Laravel ni MySQL, ni usaréis persistencia o peticiones HTTP. No añadáis `useEffect` para gestionar tareas; conservad el `useEffect` que ya utiliza el selector de tema.
 
 Aprenderéis a gestionar estado y eventos, actualizar arrays y objetos sin mutarlos, crear formularios controlados, validar mediante expresiones regulares y documentar pruebas.
 
@@ -24,25 +24,24 @@ Revisad la [presentación de estado, eventos y formularios](../presentaciones/06
 3. Actualizad arrays y objetos **sin mutarlos**: cread nuevos valores en lugar de modificar los originales. Cuando el nuevo estado dependa del anterior, utilizad una función de actualización.
 4. Generad identificadores únicos entre las tareas presentes, también después de añadir o eliminar; no uséis el índice del array como identificador.
 
-### Tarea 2. Gestionar tareas y estadísticas
-
-<!-- Adaptación a tareas: acciones y cálculo de progreso. -->
-- Añadid una tarea válida con el texto sin espacios en los extremos y estado inicial pendiente.
-- Permitid marcar y desmarcar cada tarea; mostrad su estado mediante texto y no solo mediante color.
-- Permitid eliminar una tarea concreta, sin afectar a las demás.
-- Calculad total, completadas y porcentaje a partir del estado actual, sin guardar estadísticas independientes. Redondead con `Math.round`; si no hay tareas, mostrad 0 % y un mensaje de lista vacía.
-- No eliminéis controles ni estilos accesibles necesarios de la actividad anterior.
-
-### Tarea 3. Formulario controlado y validación
+### Tarea 2. Formulario controlado y validación
 
 <!-- Adaptación a tareas: formulario y validación Unicode. -->
 Incluid un campo de texto con etiqueta visible y un botón de envío. Gestionad su valor con estado y evitad la recarga al enviarlo.
 
 Tras aplicar `trim()`, rechazad el texto vacío, compuesto solo por espacios o sin ninguna letra o número. Utilizad una expresión regular que reconozca letras y números Unicode, como `/[\p{L}\p{N}]/u`. Se admiten tildes y signos junto a letras o números; esta regla no comprueba que la tarea tenga sentido.
 
-Si hay un error, mostrad un mensaje asociado al campo, señalad su estado inválido y conservad el valor introducido. Si el envío es válido, añadid la tarea, retirad el error y limpiad el campo. Indicad que el campo es obligatorio de forma visible y semántica. Podéis usar `noValidate` para gestionar mensajes propios, comprobando también los valores vacíos.
+Si hay un error, mostrad un mensaje asociado al campo, señalad su estado inválido y conservad el valor introducido. Si el envío es válido, añadid una tarea pendiente con el texto recortado y un identificador distinto a los existentes, retirad el error y limpiad el campo. Indicad que el campo es obligatorio de forma visible y semántica. Podéis usar `noValidate` para gestionar mensajes propios, comprobando también los valores vacíos.
 
 La validación del cliente no sustituye la del servidor, que se trabajará al implementar la API.
+
+### Tarea 3. Gestionar tareas y estadísticas
+
+<!-- Adaptación a tareas: acciones y cálculo de progreso. -->
+- Permitid marcar y desmarcar cada tarea. Las tarjetas completadas están deshabilitadas en el punto de partida: habilitadlas para que también puedan volver a marcarse como pendientes.
+- Permitid eliminar una tarea concreta, sin afectar a las demás.
+- Calculad total, completadas y porcentaje a partir del estado actual, sin guardar estadísticas independientes. Redondead con `Math.round`; si no hay tareas, mostrad 0 % y un mensaje de lista vacía.
+- No eliminéis controles ni estilos accesibles necesarios de la actividad anterior.
 
 ### Tarea 4. Accesibilidad, pruebas y documentación
 
@@ -69,11 +68,7 @@ Registrad datos, resultados esperados y observados, capturas de la lista y del e
 ## 4. Entrega
 
 <!-- Adaptación a tareas: entrega y comprobaciones del gestor en memoria. -->
-Partid del estado final de la Actividad 3; si no está integrado en `develop`, cread `features/Actividad4` desde su commit final. Realizad allí los commits y abrid pull requests a `develop` y `master`, dejándolas abiertas para revisión según la Actividad 1; indicad si contienen commits anteriores.
-
-Entregad enlace al repositorio, código, `docs/actividad4-interaccion.md` y capturas. No incluyáis `.env`, credenciales ni datos personales reales.
-
-Antes de entregar, comprobad alta, cambio de estado, eliminación, estadísticas, lista vacía, validación, conservación de entradas inválidas, navegación con teclado, diseño adaptable, modo oscuro y build correcto.
+Partid del estado final de la Actividad 3; si no está integrado en `develop`, cread `features/Actividad4`.
 
 ## 5. Criterios de evaluación
 

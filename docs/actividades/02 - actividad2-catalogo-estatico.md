@@ -71,9 +71,7 @@ Para cada prueba anotad los datos, el resultado esperado y el observado. Podéis
 ## 5. Entrega
 
 <!-- Adaptación a tareas: requisitos de entrega de la lista estática. -->
-- Partid de la Actividad 1 y trabajad en `features/Actividad2`. Realizad los commits en esa rama y abrid las pull requests a `develop` y `master`, dejándolas abiertas para revisión según la Actividad 1.
-- Entregad el enlace al repositorio, código, documentación y capturas. No incluyáis credenciales ni datos personales reales.
-- Comprobad que hay entre 6 y 12 tareas con identificadores únicos, componentes y props tipadas, `map` con claves estables, estadísticas correctas, estado vacío y build sin errores.
+- Partid de la Actividad 1 y trabajad en `features/Actividad2`.
 
 ## 6. Criterios de evaluación
 

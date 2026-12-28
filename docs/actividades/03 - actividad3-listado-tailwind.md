@@ -56,9 +56,7 @@ Registrad resultado esperado y observado, tamaños usados y comprobación con te
 ## 4. Entrega
 
 <!-- Adaptación a tareas: entrega sobre el estado de la lista de la Actividad 2. -->
-Partid del estado final de la Actividad 2; si no está integrado en `develop`, cread `features/Actividad3` desde su commit final. Realizad allí los commits y abrid las pull requests a `develop` y `master`, dejándolas abiertas para revisión según la Actividad 1. Indicad si contienen commits anteriores.
-
-Entregad código, enlace al repositorio y `docs/actividad3-tailwind.md` con capturas y pruebas. Verificad tema aplicado, Flexbox, Grid, dos breakpoints, estados, ambos modos y build correcto.
+Partid del estado final de la Actividad 2; si no está integrado en `develop`, cread `features/Actividad3`.
 
 ## 5. Criterios de evaluación
 
